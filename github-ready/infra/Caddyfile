@@ -1,0 +1,18 @@
+{
+  email {$ACME_EMAIL}
+}
+
+{$PUBLIC_DOMAIN} {
+  encode zstd gzip
+
+  @ws path /ws
+  reverse_proxy @ws realtime:8080
+
+  @streamConfig path /stream-config
+  reverse_proxy @streamConfig realtime:8080
+
+  @live path /live/*
+  reverse_proxy @live srs:8088
+
+  reverse_proxy realtime:8080
+}
